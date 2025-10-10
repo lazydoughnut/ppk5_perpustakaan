@@ -33,7 +33,8 @@ public class MemberServiceImpl implements MemberService{
 
     @Override
     public MemberDto getMember(Long id) {
-        Member member = memberRepository.getReferenceByMemberID(id);
+        Member member = memberRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Member dengan id " + id + " tidak ditemukan"));
         return MemberMapper.mapToMemberDto(member);
     }
 
